@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 StyledRect {
     id: row
@@ -21,7 +22,7 @@ StyledRect {
     color: isActive ? Theme.primaryHover : (rowArea.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh)
     opacity: locked ? 0.5 : 1
 
-    DankIcon {
+    DIcon {
         id: typeIcon
         anchors.left: parent.left
         anchors.leftMargin: Theme.spacingM
@@ -72,7 +73,7 @@ StyledRect {
         onClicked: row.toggleRequested(row.uuid)
     }
 
-    DankToggle {
+    DToggle {
         id: toggle
         anchors.right: parent.right
         anchors.rightMargin: Theme.spacingM
