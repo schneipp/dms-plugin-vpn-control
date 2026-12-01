@@ -3,6 +3,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -96,7 +97,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: root.statusIcon
                 size: root.iconSize
                 color: root.statusColor
@@ -124,7 +125,7 @@ PluginComponent {
         Column {
             spacing: Theme.spacingXXS
 
-            DankIcon {
+            DIcon {
                 name: root.statusIcon
                 size: root.iconSize
                 color: root.statusColor
@@ -151,7 +152,7 @@ PluginComponent {
             showCloseButton: true
 
             headerActions: Component {
-                DankActionButton {
+                DActionButton {
                     visible: root.connected
                     iconName: "link_off"
                     iconColor: Theme.error
@@ -175,7 +176,7 @@ PluginComponent {
                     text: !root.available ? I18n.trFor("vpnControl", "The DMS network backend isn't available. Make sure NetworkManager and the dms server are running.") : I18n.trFor("vpnControl", "No VPN connections found. Add one in Settings → Network → VPN or with nmcli.")
                 }
 
-                DankFlickable {
+                DFlickable {
                     anchors.fill: parent
                     visible: root.available && root.profiles.length > 0
                     clip: true
